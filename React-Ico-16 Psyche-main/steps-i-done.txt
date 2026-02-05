@@ -1,0 +1,85 @@
+1. mysql installed by using below commands 
+brew install mysql
+brew services start mysql
+
+
+2. install verification by using below command
+mysql --version
+
+3.Check database
+mysql -u root -p123456 -e "SHOW DATABASES LIKE 'people_ico_1';"
+suppose sometimes the root user dont have password so we need to remove password and then need to check the db
+
+if password not setted try with withput password 
+mysql -u root
+SHOW DATABASES LIKE 'people_ico_1';
+
+**(Optional) Set root password to RootPass123!  
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'RootPass123!';
+FLUSH PRIVILEGES;
+
+
+
+4.create db if not present 
+mysql -u root -pRootPass123! -e "CREATE DATABASE IF NOT EXISTS people_ico_1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+5. Verify creation
+
+mysql -u root -pRootPass123! -e "SHOW DATABASES LIKE 'people_ico_1';"
+
+6. to migrate the tables in the db
+mysql -u root -pRootPass123! people_ico_1 < people.sql
+
+7.Verify tables
+mysql -u root -pRootPass123! -e "USE people_ico_1; SHOW TABLES;"
+
+8.Verify table structure
+mysql -u root -pRootPass123! -e "USE people_ico_1; DESCRIBE token_sales;"
+
+
+
+
+
+
+
+
+
+1. mysql installed by using below commands 
+brew install mysql
+brew services start mysql
+
+
+2. install verification by using below command
+mysql --version
+
+3.Check database
+mysql -u root -p123456 -e "SHOW DATABASES LIKE 'CNSL_ICO';"
+suppose sometimes the root user dont have password so we need to remove password and then need to check the db
+
+if password not setted try with withput password 
+mysql -u root
+SHOW DATABASES LIKE 'CNSL_ICO';
+
+**(Optional) Set root password to 123456  
+ALTER USER 'root'@'localhost' IDENTIFIED BY '123456';
+FLUSH PRIVILEGES;
+
+
+
+4.create db if not present 
+mysql -u root -p123456 -e "CREATE DATABASE IF NOT EXISTS CNSL_ICO_DB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+5. Verify creation
+
+mysql -u root -p123456 -e "SHOW DATABASES LIKE 'CNSL_ICO_DB';"
+
+6. to migrate the tables in the db
+mysql -u root -p123456 CNSL_ICO_DB < people.sql
+
+7.Verify tables
+mysql -u root -p123456 -e "USE CNSL_ICO_DB; SHOW TABLES;"
+
+8.Verify table structure
+mysql -u root -p123456 -e "USE CNSL_ICO_DB; DESCRIBE token_sales;"
+
+
